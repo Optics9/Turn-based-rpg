@@ -35,7 +35,7 @@ mk("w_hamstring", "Hamstring", "Strike a foe and cripple it (-2 AP).", 2, [1, 1]
 
 // ---------- Rogue ----------
 mk("r_vanish", "Vanish", "Become hidden: enemies can't target you from range. The next attack breaks stealth.", 2, [0, 0], "self", [], { cost: 25, cooldown: 4, self: [st("stealth", { dur: 4 })] });
-mk("r_ambush", "Ambush", "+100% from stealth and +40% when flanking. Builds a combo point.", 2, [1, 1], "enemy", [wd(1.1, 1.0, { bonus: [{ if: "stealth", mult: 1 }, { if: "flanked", mult: 0.4 }] })], { cost: 25, comboGain: 1 });
+mk("r_ambush", "Ambush", "+100% from stealth and +40% when flanking. Builds a combo point.", 2, [1, 1], "enemy", [wd(1.3, 1.1, { bonus: [{ if: "stealth", mult: 1 }, { if: "flanked", mult: 0.4 }] })], { cost: 25, comboGain: 1 });
 mk("r_eviscerate", "Eviscerate", "Finisher: spends all combo points; +40% damage per point.", 3, [1, 1], "enemy", [wd(1, 1.1, { combo: 0.4 })], { cost: 35, comboSpend: true });
 mk("r_shadowstep", "Shadowstep", "Blink 2-5 tiles.", 2, [2, 5], "tile", [], { pre: "blink", cost: 20, cooldown: 3, los: false });
 mk("r_riposte", "Riposte", "Enter a counter stance: retaliate against melee attackers.", 2, [0, 0], "self", [], { cost: 20, self: [st("counter", { dur: 2 })] });
@@ -44,12 +44,12 @@ mk("r_cripple", "Hamstring Cut", "Strike and cripple the target (-2 AP).", 2, [1
 mk("r_dance", "Blade Dance", "Gain +30 evasion and 2 combo points.", 2, [0, 0], "self", [], { cost: 25, comboGain: 2, self: [st("evasive", { dur: 2 })] });
 mk("r_envenom", "Envenom", "Strike and apply stacking Poison.", 2, [1, 1], "enemy", [wd(0.8, 0.8), st("poisoned", { dur: 4, power: 3, scale: ["dex", 0.2] })], { cost: 20, comboGain: 1 });
 mk("r_smoke", "Smoke Bomb", "Blind enemies in a 1-tile radius.", 2, [1, 4], "tile", [st("blinded", { dur: 2 })], { cost: 25, cooldown: 3, aoe: { shape: "burst", size: 1 } });
-mk("r_lethal", "Lethal Dose", "Finisher: poison stacks ×3 and combo damage.", 3, [1, 1], "enemy", [wd(0.7, 0.8, { combo: 0.3 }), st("poisoned", { dur: 4, stacks: 3, power: 4, scale: ["dex", 0.25] })], { cost: 35, comboSpend: true });
+mk("r_lethal", "Lethal Dose", "Finisher: poison stacks ×3 and combo damage.", 3, [1, 1], "enemy", [wd(0.7, 0.8, { combo: 0.3 }), st("poisoned", { dur: 4, stacks: 2, power: 4, scale: ["dex", 0.25] })], { cost: 35, comboSpend: true });
 mk("r_caltrops", "Caltrops", "Scatter spikes: damage and 60% chance to root in a 1-tile radius.", 2, [1, 3], "tile", [sd(4, "dex", 0.6, "pierce", { miss: false }), st("rooted", { chance: 0.6, dur: 2 })], { cost: 20, aoe: { shape: "burst", size: 1 } });
 
 // ---------- Ranger ----------
 const bows: Ability["weapon"] = ["bow", "crossbow"];
-mk("g_aimed", "Aimed Shot", "Precise shot that ignores 30% armor and crits more often.", 3, [2, -1], "enemy", [wd(1.5, 1.2, { pen: 0.3, crit: 15 })], { cost: 25, weapon: bows });
+mk("g_aimed", "Aimed Shot", "Precise shot that ignores 30% armor and crits more often.", 3, [2, -1], "enemy", [wd(1.4, 1.1, { pen: 0.3, crit: 15 })], { cost: 25, weapon: bows });
 mk("g_pierce", "Piercing Shot", "A shot that pierces everything in a line (up to 6 tiles).", 3, [2, 6], "enemy", [wd(0.9, 0.9)], { cost: 30, weapon: bows, aoe: { shape: "line", size: 6 } });
 mk("g_headshot", "Headshot", "Devastating shot with +30% crit; marks the target.", 4, [2, -1], "enemy", [wd(2.0, 1.6, { crit: 30 }), st("marked", { dur: 3 })], { cost: 45, cooldown: 2, weapon: bows });
 mk("g_steady", "Steady Aim", "Gain +20 accuracy and +15% crit.", 1, [0, 0], "self", [], { cost: 15, self: [st("focus", { dur: 2 })] });
@@ -72,8 +72,8 @@ mk("m_frostbolt", "Frost Bolt", "Chills the target (-1 AP).", 2, [2, 6], "enemy"
 mk("m_nova", "Frost Nova", "Burst of ice around you; may root.", 3, [0, 0], "self", [sd(4, "int", 0.9, "ice"), st("chilled", { dur: 2 }), st("rooted", { chance: 0.6, dur: 1 })], { cost: 25, aoe: { shape: "burst", size: 2 }, ...sp });
 mk("m_lance", "Ice Lance", "+50% vs chilled, +100% vs frozen.", 3, [2, 6], "enemy", [sd(8, "int", 1.4, "ice", { bonus: [{ if: "status", v: "chilled", mult: 0.5 }, { if: "status", v: "frozen", mult: 1 }] })], { cost: 25, ...sp });
 mk("m_blizzard", "Blizzard", "Freezing storm, 2-tile radius.", 4, [3, 7], "tile", [sd(8, "int", 1.3, "ice"), st("chilled", { dur: 2 })], { cost: 40, cooldown: 3, aoe: { shape: "burst", size: 2 }, ...sp });
-mk("m_bolt", "Lightning Bolt", "Strike with lightning; 40% to shock.", 2, [2, 6], "enemy", [sd(8, "int", 1.5, "lightning"), st("shocked", { chance: 0.4, dur: 2 })], { cost: 20, ...sp });
-mk("m_chain", "Chain Lightning", "Arcs to up to 3 more foes within 3 tiles.", 3, [2, 6], "enemy", [sd(6, "int", 1.2, "lightning")], { cost: 30, aoe: { shape: "chain", size: 3 }, ...sp });
+mk("m_bolt", "Lightning Bolt", "Strike with lightning; 40% to shock.", 2, [2, 6], "enemy", [sd(9, "int", 1.65, "lightning"), st("shocked", { chance: 0.4, dur: 2 })], { cost: 20, ...sp });
+mk("m_chain", "Chain Lightning", "Arcs to up to 3 more foes within 3 tiles.", 3, [2, 6], "enemy", [sd(7, "int", 1.35, "lightning")], { cost: 30, aoe: { shape: "chain", size: 3 }, ...sp });
 mk("m_downpour", "Downpour", "Soak enemies (weak to lightning, ice flash-freezes).", 2, [2, 6], "tile", [st("wet", { dur: 3 })], { cost: 20, aoe: { shape: "burst", size: 2 }, ...sp });
 mk("m_blink", "Arcane Blink", "Teleport 2-5 tiles.", 2, [2, 5], "tile", [], { pre: "blink", cost: 20, cooldown: 3, los: false, ...sp });
 
@@ -82,19 +82,19 @@ mk("c_heal", "Heal", "Restore health to an ally.", 2, [0, 5], "ally", [heal(10, 
 mk("c_massheal", "Healing Rain", "Heal all allies in a 1-tile radius.", 3, [0, 5], "ally", [heal(6, "spi", 0.9)], { cost: 35, aoe: { shape: "burst", size: 1 }, ...sp });
 mk("c_renew", "Renew", "Heal over time for 3 turns.", 2, [0, 5], "ally", [st("regen", { dur: 3, power: 4, scale: ["spi", 0.4] })], { cost: 15, ...sp });
 mk("c_resurrect", "Resurrection", "Return a fallen ally with 40% health.", 4, [1, 3], "dead_ally", [{ t: "revive", pct: 0.4 }], { cost: 50, cooldown: 4, ...sp });
-mk("c_smite", "Smite", "Holy damage, +50% vs shadow-touched (cursed).", 2, [1, 5], "enemy", [sd(7, "spi", 1.3, "holy")], { cost: 15, ...sp });
-mk("c_nova", "Holy Nova", "Burst of light: damages enemies and heals allies within 2 tiles.", 3, [0, 0], "self", [sd(5, "spi", 0.9, "holy"), heal(5, "spi", 0.7)], { cost: 30, aoe: { shape: "burst", size: 2 }, ...sp });
-mk("c_judgment", "Judgment", "Heavy holy damage and silences the target.", 3, [1, 4], "enemy", [sd(10, "spi", 1.4, "holy"), st("silenced", { dur: 2 })], { cost: 30, cooldown: 2, ...sp });
+mk("c_smite", "Smite", "Holy damage, +50% vs shadow-touched (cursed).", 2, [1, 5], "enemy", [sd(6, "spi", 1.2, "holy")], { cost: 15, ...sp });
+mk("c_nova", "Holy Nova", "Burst of light: damages enemies and heals allies within 2 tiles.", 3, [0, 0], "self", [sd(5, "spi", 0.9, "holy"), heal(4, "spi", 0.5)], { cost: 30, aoe: { shape: "burst", size: 2 }, ...sp });
+mk("c_judgment", "Judgment", "Heavy holy damage and silences the target.", 3, [1, 4], "enemy", [sd(9, "spi", 1.3, "holy"), st("silenced", { dur: 2 })], { cost: 30, cooldown: 2, ...sp });
 mk("c_wrath", "Divine Wrath", "Smite a 2-tile area and blind survivors.", 4, [3, 6], "tile", [sd(10, "spi", 1.6, "holy"), st("blinded", { dur: 2 })], { cost: 45, cooldown: 3, aoe: { shape: "burst", size: 2 }, ...sp });
-mk("c_aegis", "Aegis", "Shield an ally with a barrier.", 2, [0, 5], "ally", [st("shield", { dur: 3, power: 12, scale: ["spi", 1.6] })], { cost: 20, ...sp });
+mk("c_aegis", "Aegis", "Shield an ally with a barrier.", 2, [0, 5], "ally", [st("shield", { dur: 3, power: 14, scale: ["spi", 1.9] })], { cost: 20, ...sp });
 mk("c_bless", "Blessing", "Allies in a 1-tile radius deal +15% damage and have better accuracy.", 2, [0, 5], "ally", [st("bless", { dur: 3 })], { cost: 20, aoe: { shape: "burst", size: 1 }, ...sp });
 mk("c_cleanse", "Cleanse", "Remove debuffs from an ally and heal a little.", 1, [0, 5], "ally", [{ t: "cleanse", kind: "debuff" }, heal(4, "spi", 0.4)], { cost: 10, ...sp });
 mk("c_sanctuary", "Sanctuary", "Allies within 2 tiles gain resistances and take less damage.", 3, [0, 0], "self", [st("sanctuary", { dur: 2 })], { cost: 30, cooldown: 3, aoe: { shape: "burst", size: 2 }, ...sp });
 
 // ---------- Monk ----------
-mk("k_palm", "Palm Strike", "A focused strike (130%) with 15% stun. Builds chi.", 2, [1, 1], "enemy", [wd(1.3, 1.1), st("stunned", { chance: 0.15, dur: 1 })], { resGain: 1 });
-mk("k_flurry", "Flurry of Blows", "Four rapid strikes. Costs 2 chi.", 3, [1, 1], "enemy", [wd(0.5, 0.5), wd(0.5, 0.5), wd(0.5, 0.5), wd(0.5, 0.5)], { cost: 2 });
-mk("k_dragon", "Dragon Kick", "Powerful kick that knocks the target back 2 tiles. Costs 2 chi.", 3, [1, 1], "enemy", [wd(1.4, 1.2), { t: "push", dist: 2 }], { cost: 2 });
+mk("k_palm", "Palm Strike", "A focused strike (130%) with 15% stun. Builds chi.", 2, [1, 1], "enemy", [wd(1.4, 1.2), st("stunned", { chance: 0.15, dur: 1 })], { resGain: 1 });
+mk("k_flurry", "Flurry of Blows", "Four rapid strikes. Costs 2 chi.", 3, [1, 1], "enemy", [wd(0.65, 0.6), wd(0.65, 0.6), wd(0.65, 0.6), wd(0.65, 0.6)], { cost: 2 });
+mk("k_dragon", "Dragon Kick", "Powerful kick that knocks the target back 2 tiles. Costs 2 chi.", 3, [1, 1], "enemy", [wd(1.7, 1.4), { t: "push", dist: 2 }], { cost: 2 });
 mk("k_chiblast", "Chi Blast", "Ranged burst of holy energy. Costs 3 chi.", 3, [2, 5], "enemy", [sd(8, "spi", 1.6, "holy")], { cost: 3 });
 mk("k_counter", "Counter Stance", "Retaliate against melee attackers. Costs 1 chi.", 2, [0, 0], "self", [], { cost: 1, self: [st("counter", { dur: 2 })] });
 mk("k_deflect", "Deflecting Palm", "Guard: -35% damage taken.", 1, [0, 0], "self", [], { self: [st("guard", { dur: 2 })] });

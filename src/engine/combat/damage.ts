@@ -1,4 +1,5 @@
 import { STATUSES } from "../../data/statuses";
+import { TUNING } from "../../data/tuning";
 import { Grid, dist, hasCover, isFlanked } from "../grid";
 import type { Ability, DamageType, Effect, Unit } from "../types";
 import { isPhysical } from "../types";
@@ -50,7 +51,7 @@ export function calcDamage(w: World, src: Unit, tgt: Unit, ab: Ability, eff: Dam
     else if (c.if === "higher" && dh > 0) base *= 1 + c.mult;
   }
   if (ab.comboSpend) base *= 1 + (eff.combo ?? 0.3) * src.combo;
-  base *= 1 + sa.dealtPct + (phys ? sa.dealtPhys : sa.dealtMagic);
+  base *= (1 + sa.dealtPct + (phys ? sa.dealtPhys : sa.dealtMagic)) * (phys ? TUNING.physPower : TUNING.spellPower);
   if (phys && d > 1) base *= 1 + 0.05 * clamp(dh, -2, 3);
 
   if (phys) {
@@ -64,7 +65,7 @@ export function calcDamage(w: World, src: Unit, tgt: Unit, ab: Ability, eff: Dam
   const canMiss = eff.miss ?? phys;
   let hit = 100;
   if (canMiss) {
-    hit = 80 + accuracyOf(src, sa) - evasionOf(tgt, ta) + 5 * clamp(dh, -3, 3);
+    hit = TUNING.baseHit + accuracyOf(src, sa) - evasionOf(tgt, ta) + 5 * clamp(dh, -3, 3);
     if (d > 1 && hasCover(w.grid, src.pos, tgt.pos)) hit -= 25;
     if (flanked) hit += 15;
     if (tgt.statuses.some((s) => STATUSES[s.id]?.flags?.includes("stunned"))) hit += 25;
@@ -79,5 +80,5 @@ export function calcDamage(w: World, src: Unit, tgt: Unit, ab: Ability, eff: Dam
 export function calcHeal(src: Unit, tgt: Unit, eff: Extract<Effect, { t: "heal" }>): number {
   const sa = agg(src);
   const ta = agg(tgt);
-  return Math.max(1, (eff.power + scaleVal(src, eff.scale)) * (1 + sa.healPct) * Math.max(0.1, 1 + ta.healPct));
+  return Math.max(1, (eff.power + scaleVal(src, eff.scale)) * TUNING.healPower * (1 + sa.healPct) * Math.max(0.1, 1 + ta.healPct));
 }

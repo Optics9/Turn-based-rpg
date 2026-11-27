@@ -12,7 +12,7 @@ export const CLASSES: Record<ClassId, ClassDef> = {
   },
   rogue: {
     id: "rogue", name: "Rogue", role: "Melee burst / flanker", color: "#7a4aa8",
-    base: st(8, 15, 5, 9, 5, 8), growth: st(0.5, 1.3, 0.1, 0.6, 0.1, 0.25),
+    base: st(8, 15, 5, 11, 5, 8), growth: st(0.5, 1.3, 0.1, 0.8, 0.1, 0.25),
     resource: R("energy", 100, 100, 30),
     weapons: ["dagger", "crossbow"], armorWeights: ["light", "medium"], defaultWeapon: "dagger", defaultArmor: "leather",
     basicGain: { combo: 1 },
@@ -37,8 +37,8 @@ export const CLASSES: Record<ClassId, ClassDef> = {
   },
   monk: {
     id: "monk", name: "Monk", role: "Mobile martial artist", color: "#d08a3a",
-    base: st(10, 13, 5, 11, 12, 8), growth: st(0.5, 1.0, 0.1, 0.8, 0.9, 0.2),
-    resource: R("chi", 5, 1, 0),
+    base: st(10, 13, 5, 12, 12, 8), growth: st(0.5, 1.0, 0.1, 1.0, 0.9, 0.2),
+    resource: R("chi", 5, 2, 0),
     weapons: ["fist"], armorWeights: ["robe", "light"], defaultWeapon: "gauntlets", defaultArmor: "leather",
     basicGain: { res: 1 },
   },

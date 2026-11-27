@@ -111,7 +111,7 @@ export interface BattleSetup {
   encounter: string;
   seed: number;
   partyLevel?: number;
-  /** Enemy difficulty: also shifts enemy level (easy -1, normal 0, hard +2). */
+  /** Enemy difficulty: also shifts enemy level (easy -1, normal 0, hard +1). */
   difficulty?: Difficulty;
 }
 
@@ -125,7 +125,7 @@ export function buildBattle(s: BattleSetup): Battle {
     units.push(createHero(spec));
   });
   const avg = Math.round(s.party.reduce((a, m) => a + m.level, 0) / Math.max(1, s.party.length));
-  const diffShift = { easy: -1, normal: 0, hard: 2 }[s.difficulty ?? "normal"];
+  const diffShift = { easy: -1, normal: 0, hard: 1 }[s.difficulty ?? "normal"];
   const level = Math.max(1, Math.min(30, (s.partyLevel ?? avg) + enc.levelOffset + diffShift));
   let n = 0;
   for (const g of enc.enemies)

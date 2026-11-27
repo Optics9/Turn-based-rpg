@@ -85,7 +85,7 @@ function scoreAbility(b: Battle, u: Unit, ab: Ability, target: Pos, cfg: Cfg): n
       let v = STATUS_VALUE(e.id, d.kind === "debuff") * (e.chance ?? 1);
       if (isSelf && (e.id === "guard" || e.id === "ironskin" || e.id === "evasive") && u.hp > maxHp(u) * 0.8 && b.foes(u).every((f) => dist(f.pos, u.pos) > 4)) v = 0;
       if (e.id === "taunted") v = 12;
-      if (e.id === "stealth" && b.foes(u).length === 0) v = 0;
+      if (e.id === "stealth") v = b.foes(u).length === 0 || !u.abilities.some((a) => a.id === "r_ambush") ? 0 : 24;
       s += v;
     }
   }

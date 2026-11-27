@@ -3,6 +3,7 @@ import { CLASSES } from "../../data/classes";
 import { ENEMIES } from "../../data/enemies";
 import { ARMORS, TRINKETS, WEAPONS, naturalWeapon } from "../../data/equipment";
 import { TREES } from "../../data/trees";
+import { TUNING } from "../../data/tuning";
 import type { Pos } from "../grid";
 import type { Ability, AbilityPatch, Armor, ClassId, Mods, Stats, Unit } from "../types";
 import { nodeMap, patchAbility } from "../talents/talents";
@@ -102,10 +103,16 @@ export function createHero(spec: HeroSpec): Unit {
   return u;
 }
 
+function scaledGrowth(g: Stats): Stats {
+  const out = { ...g };
+  for (const k of Object.keys(out) as (keyof Stats)[]) out[k] = g[k] * TUNING.enemyGrowthMult;
+  return out;
+}
+
 export function createEnemy(templateId: string, level: number, pos: Pos, uid: string): Unit {
   const t = ENEMIES[templateId];
   if (!t) throw new Error(`Unknown enemy ${templateId}`);
-  const weapon = naturalWeapon(t.id, t.weapon.type, Math.round(t.weapon.dmg + level * 0.6), t.weapon.range, t.weapon.scale, t.weapon.acc ?? 0);
+  const weapon = naturalWeapon(t.id, t.weapon.type, Math.round(t.weapon.dmg + level * (0.6 + TUNING.enemyDmgPerLevel)), t.weapon.range, t.weapon.scale, t.weapon.acc ?? 0);
   const armor: Armor = { id: "natural", name: "Hide", weight: "light", armor: Math.round(t.armor + level * 0.8), evasion: t.evasion, classes: [], tier: 1, mods: { resist: t.resist } };
   const abilities: Ability[] = [JSON.parse(JSON.stringify(ABILITIES.attack)), ...t.abilities.map((a) => ABILITIES[a]!)];
   const u: Unit = {
@@ -114,8 +121,8 @@ export function createEnemy(templateId: string, level: number, pos: Pos, uid: st
     team: "enemy",
     enemyId: t.id,
     level,
-    baseStats: statsAt(t.base, t.growth, level),
-    staticMods: t.hpPct ? [{ hpPct: t.hpPct }] : [],
+    baseStats: statsAt(t.base, scaledGrowth(t.growth), level),
+    staticMods: [{ hpPct: (t.hpPct ?? 0) + TUNING.enemyHpBase + TUNING.enemyHpPerLevel * level }],
     hp: 1,
     ap: 0,
     res: { kind: "mana", cur: 100, max: 100, regen: 20, decay: 0, perHitDealt: 0, perHitTaken: 0 },

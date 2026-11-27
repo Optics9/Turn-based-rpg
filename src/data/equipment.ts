@@ -8,7 +8,7 @@ const WBASES: WBase[] = [
   { key: "longsword", label: "Longsword", wclass: "sword", type: "slash", dmg: 8, range: 1, accuracy: 0, scale: "str", classes: ["warrior"] },
   { key: "battleaxe", label: "Battleaxe", wclass: "axe", type: "slash", dmg: 11, range: 1, accuracy: -8, scale: "str", crit: 3, classes: ["warrior"] },
   { key: "warhammer", label: "Warhammer", wclass: "hammer", type: "blunt", dmg: 10, range: 1, accuracy: -5, scale: "str", classes: ["warrior", "cleric"] },
-  { key: "dagger", label: "Dagger", wclass: "dagger", type: "pierce", dmg: 5, range: 1, accuracy: 10, scale: "dex", crit: 8, classes: ["rogue"] },
+  { key: "dagger", label: "Dagger", wclass: "dagger", type: "pierce", dmg: 7, range: 1, accuracy: 10, scale: "dex", crit: 8, classes: ["rogue"] },
   { key: "longbow", label: "Longbow", wclass: "bow", type: "pierce", dmg: 7, range: 6, accuracy: 0, scale: "dex", classes: ["ranger"] },
   { key: "crossbow", label: "Crossbow", wclass: "crossbow", type: "pierce", dmg: 9, range: 5, accuracy: 5, scale: "dex", classes: ["ranger", "rogue"] },
   { key: "emberwand", label: "Ember Wand", wclass: "wand", type: "fire", dmg: 5, range: 4, accuracy: 0, scale: "int", classes: ["mage"] },

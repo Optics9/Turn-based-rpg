@@ -46,3 +46,28 @@ if (mode === "branches") {
       console.log(`${c.padEnd(8)} ${BRANCH_NAMES[c][b]!.padEnd(11)} win ${pct(r.win)}  rounds ${r.rounds.toFixed(1)}  hp ${pct(r.hp)}`);
     }
 }
+
+if (mode === "swap") {
+  // One candidate (class + branch) plus three fixed teammates: marginal contribution in a balanced team.
+  const lv = Number(arg[2] ?? 12);
+  const ed = (arg[3] ?? "normal") as Difficulty;
+  const only = arg[4]; // optional class filter
+  const fixed = (l: number): PartyMember[] => [
+    { classId: "cleric", level: l, talents: presetBuild("cleric", 0, l) },
+    { classId: "ranger", level: l, talents: presetBuild("ranger", 0, l) },
+    { classId: "mage", level: l, talents: presetBuild("mage", 0, l) },
+  ];
+  for (const c of CLASS_IDS) {
+    if (only && c !== only) continue;
+    for (let b = 0; b < 3; b++) {
+      const party = [{ classId: c, level: lv, talents: presetBuild(c, b, lv) }, ...fixed(lv)];
+      const r = avgWin(party, "normal", ed);
+      console.log(`${c.padEnd(8)} ${BRANCH_NAMES[c][b]!.padEnd(11)} win ${pct(r.win)}  rounds ${r.rounds.toFixed(1)}  hp ${pct(r.hp)}`);
+    }
+  }
+}
+if (mode === "quick") {
+  const lv = Number(arg[2] ?? 10);
+  const r = (["easy", "normal", "hard"] as Difficulty[]).map((d) => avgWin(defaultParty(lv), "normal", d));
+  console.log(`lv${String(lv).padEnd(3)} easy ${pct(r[0]!.win)} normal ${pct(r[1]!.win)} hard ${pct(r[2]!.win)}  rounds(normal) ${r[1]!.rounds.toFixed(1)}  hp(normal) ${pct(r[1]!.hp)}`);
+}

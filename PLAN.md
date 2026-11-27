@@ -125,3 +125,15 @@ Judgement calls I made while implementing (please tell me if you want any change
 - **Equipment:** 11 weapon types and 4 armor types in 3 tiers (default tier follows level), plus 10 trinkets.
 - **Art:** placeholder isometric shapes behind a `Renderer` interface. No realistic art assets have been sourced yet.
 - **Persistence:** none, as requested. A build can be copied as an export string from the talent screen.
+
+## 9. Balance pass
+
+Measured with `npm run balance` (modes: `curve`, `quick <n> <level>`, `swap <n> <level> <difficulty> [class]`, `branches`). All global knobs live in `src/data/tuning.ts`.
+
+**Problems found:** heroes outscaled enemies (the default party went from 47% wins at level 1 to about 100% by level 15, finishing in under 3 rounds), and spellcasters and healers were far stronger than melee (mono-parties: Mage/Cleric/Ranger 92-100%, Warrior/Rogue/Monk 26-58%).
+
+**Changes:** spell damage x0.8, healing x0.7, physical damage x1.2, base hit chance 80 -> 88, enemy stat growth x1.5 plus a level-based enemy HP curve (softer at low levels, steeper at high), small ability tweaks (Ambush, Palm Strike, Flurry of Blows, Dragon Kick up; Smite, Holy Nova, Judgment, Aimed Shot, Lethal Dose, Envenom down; Lightning Bolt, Chain Lightning, Aegis up), more HP for Rogue and Monk, Monk starts with 2 chi, daggers hit harder, hard difficulty is +1 enemy level instead of +2, and the AI now values Vanish.
+
+**Result (default party, normal enemies):** 55% at level 1, 67% at 5, 69% at 12, 76% at 20, 57% at 30. Easy is about 70-90% and hard about 50-58% from level 5 up (level 1 hard is still about 27%). In a balanced team, builds now fall between about 67% and 86% instead of 26% and 100%.
+
+**Still open:** Venomancer is the strongest build (about 85%), likely because of its blind and root area control. Hard barely differs from normal at level 30. Level 1-3 is tough because heroes have only Attack and Defend. Results use about 100-300 battles per figure, so differences of a few points are noise.

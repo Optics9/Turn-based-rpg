@@ -22,7 +22,7 @@ export const STATUSES: Record<string, StatusDef> = Object.fromEntries([
   // Debuffs
   S({ id: "taunted", name: "Taunted", kind: "debuff", dur: 2, flags: ["taunted"], category: "control" }),
   S({ id: "burning", name: "Burning", kind: "debuff", dur: 3, dot: "fire", maxStacks: 3, category: "dot" }),
-  S({ id: "poisoned", name: "Poisoned", kind: "debuff", dur: 4, dot: "shadow", maxStacks: 5, category: "dot" }),
+  S({ id: "poisoned", name: "Poisoned", kind: "debuff", dur: 4, dot: "shadow", maxStacks: 4, category: "dot" }),
   S({ id: "bleeding", name: "Bleeding", kind: "debuff", dur: 3, dot: "slash", maxStacks: 3, category: "dot" }),
   S({ id: "stunned", name: "Stunned", kind: "debuff", dur: 1, flags: ["stunned"], category: "control" }),
   S({ id: "frozen", name: "Frozen", kind: "debuff", dur: 1, flags: ["stunned", "frozen"], mods: { resist: { fire: -25, blunt: -25 } }, category: "control" }),

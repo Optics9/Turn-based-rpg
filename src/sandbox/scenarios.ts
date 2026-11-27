@@ -126,7 +126,7 @@ export function buildBattle(s: BattleSetup): Battle {
   });
   const avg = Math.round(s.party.reduce((a, m) => a + m.level, 0) / Math.max(1, s.party.length));
   const diffShift = { easy: -1, normal: 0, hard: 1 }[s.difficulty ?? "normal"];
-  const level = Math.max(1, Math.min(30, (s.partyLevel ?? avg) + enc.levelOffset + diffShift));
+  const level = Math.max(1, Math.min(34, (s.partyLevel ?? avg) + enc.levelOffset + diffShift));
   let n = 0;
   for (const g of enc.enemies)
     for (let i = 0; i < g.n && n < map.enemySpawns.length; i++, n++) units.push(createEnemy(g.id, level, map.enemySpawns[n]!, `e${n + 1}`));

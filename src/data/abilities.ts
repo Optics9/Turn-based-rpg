@@ -42,7 +42,7 @@ mk("r_riposte", "Riposte", "Enter a counter stance: retaliate against melee atta
 mk("r_flurry", "Flurry", "Three rapid strikes. Builds a combo point.", 3, [1, 1], "enemy", [wd(0.55, 0.5), wd(0.55, 0.5), wd(0.55, 0.5)], { cost: 30, comboGain: 1 });
 mk("r_cripple", "Hamstring Cut", "Strike and cripple the target (-2 AP).", 2, [1, 1], "enemy", [wd(0.8, 0.8), st("crippled", { dur: 3 })], { cost: 20, comboGain: 1 });
 mk("r_dance", "Blade Dance", "Gain +30 evasion and 2 combo points.", 2, [0, 0], "self", [], { cost: 25, comboGain: 2, self: [st("evasive", { dur: 2 })] });
-mk("r_envenom", "Envenom", "Strike and apply stacking Poison.", 2, [1, 1], "enemy", [wd(0.8, 0.8), st("poisoned", { dur: 4, power: 3, scale: ["dex", 0.2] })], { cost: 20, comboGain: 1 });
+mk("r_envenom", "Envenom", "Strike and apply stacking Poison.", 2, [1, 1], "enemy", [wd(0.8, 0.8), st("poisoned", { dur: 4, power: 2, scale: ["dex", 0.15] })], { cost: 20, comboGain: 1 });
 mk("r_smoke", "Smoke Bomb", "Blind enemies in a 1-tile radius.", 2, [1, 4], "tile", [st("blinded", { dur: 2 })], { cost: 25, cooldown: 3, aoe: { shape: "burst", size: 1 } });
 mk("r_lethal", "Lethal Dose", "Finisher: poison stacks ×3 and combo damage.", 3, [1, 1], "enemy", [wd(0.7, 0.8, { combo: 0.3 }), st("poisoned", { dur: 4, stacks: 2, power: 4, scale: ["dex", 0.25] })], { cost: 35, comboSpend: true });
 mk("r_caltrops", "Caltrops", "Scatter spikes: damage and 60% chance to root in a 1-tile radius.", 2, [1, 3], "tile", [sd(4, "dex", 0.6, "pierce", { miss: false }), st("rooted", { chance: 0.6, dur: 2 })], { cost: 20, aoe: { shape: "burst", size: 1 } });

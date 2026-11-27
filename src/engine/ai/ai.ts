@@ -193,22 +193,26 @@ function approach(b: Battle, u: Unit, cfg: Cfg): boolean {
   return b.move(u, best.tile).ok;
 }
 
+/**
+ * Performs a single AI action (move and/or ability). Returns false when the unit has nothing more
+ * to do, in which case the caller should end the turn. Lets a UI pace enemy turns step by step.
+ */
+export function aiStep(b: Battle, u: Unit, diff: Difficulty): boolean {
+  const cfg = CFG[diff];
+  if (b.active !== u || !u.alive || b.state !== "active") return false;
+  const c = chooseAction(b, u, cfg);
+  if (!c) return approach(b, u, cfg);
+  if (c.cost > 0) {
+    const r = b.move(u, c.tile);
+    if (!r.ok || !u.alive) return false;
+    if (r.interrupted && !b.canUse(u, c.ab, c.target).ok) return true;
+  }
+  return b.use(u, c.ab.id, c.target);
+}
+
 /** Plays out a full turn for the given unit using utility scoring. */
 export function takeTurn(b: Battle, u: Unit, diff: Difficulty): void {
-  const cfg = CFG[diff];
-  for (let i = 0; i < 12 && b.active === u && u.alive && b.state === "active"; i++) {
-    const c = chooseAction(b, u, cfg);
-    if (!c) {
-      if (!approach(b, u, cfg)) break;
-      continue;
-    }
-    if (c.cost > 0) {
-      const r = b.move(u, c.tile);
-      if (!r.ok || !u.alive) break;
-      if (r.interrupted && !b.canUse(u, c.ab, c.target).ok) continue;
-    }
-    if (!b.use(u, c.ab.id, c.target)) break;
-  }
+  for (let i = 0; i < 12 && aiStep(b, u, diff); i++);
   if (b.active === u && b.state === "active") b.endTurn();
 }
 

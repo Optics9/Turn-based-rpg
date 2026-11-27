@@ -1,5 +1,7 @@
 # Turn-Based Tactical RPG: Combat Sandbox Plan
 
+> **Status: all 8 milestones are implemented.** See [Implementation notes](#8-implementation-notes-and-deviations) at the end for what changed from this plan.
+
 ## 1. Decisions made (all confirmed by you)
 
 | Area | Decision |
@@ -106,3 +108,20 @@ Each class defines base stats, growth, weapon proficiencies, armor type and reso
 ## 7. Open decisions
 
 None outstanding. Art assets still need to be sourced or created: a realistic isometric tileset and character sprites for the six classes and enemies. Use placeholders until then.
+
+## 8. Implementation notes and deviations
+
+All milestones (M1-M8) are built. `npm run dev` runs the game, `npm test` runs the tests, and `npm run sim` runs the headless balance simulator.
+
+Judgement calls I made while implementing (please tell me if you want any changed):
+
+- **Base AP is 6, not 4.** Movement costs 1 AP per tile (more for rough ground or climbing), so 4 AP would leave no room to act after moving. A basic attack costs 2 AP, abilities cost 1-4.
+- **No AP banking.** Unspent AP does not carry over. Reactions are handled by the Overwatch and Counter Stance abilities instead.
+- **Spells auto-hit; physical attacks roll to hit.** Hit chance uses accuracy vs evasion with height, cover and flanking modifiers. Everything can crit and has +-10% damage variance.
+- **Difficulty** changes both the enemy AI (easy: noisy and short-sighted, normal: utility scoring, hard: focus fire, cover, height and danger awareness) and enemy level (easy -1, normal +0, hard +2).
+- **Starting kit:** every hero begins with only Attack and Defend. All other abilities are unlocked through the talent tree (12 abilities per class, 4 per branch).
+- **Talent trees:** 40 nodes per class: 3 branches of 12 (entry passive, 4 abilities, 3 ability modifiers, 4 passives and a keystone with a drawback) plus 4 cross-links. One point per level, level cap 30, refunds are free and can't disconnect a build.
+- **Elemental reactions** (small set): Soaked + lightning = extra damage, Soaked + ice = flash freeze, blunt shatters Frozen, fire thaws Frozen.
+- **Equipment:** 11 weapon types and 4 armor types in 3 tiers (default tier follows level), plus 10 trinkets.
+- **Art:** placeholder isometric shapes behind a `Renderer` interface. No realistic art assets have been sourced yet.
+- **Persistence:** none, as requested. A build can be copied as an export string from the talent screen.

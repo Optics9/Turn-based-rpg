@@ -45,7 +45,7 @@ mk("r_dance", "Blade Dance", "Gain +30 evasion and 2 combo points.", 2, [0, 0], 
 mk("r_envenom", "Envenom", "Strike and apply stacking Poison.", 2, [1, 1], "enemy", [wd(0.8, 0.8), st("poisoned", { dur: 4, power: 2, scale: ["dex", 0.15] })], { cost: 20, comboGain: 1 });
 mk("r_smoke", "Smoke Bomb", "Blind enemies in a 1-tile radius.", 2, [1, 4], "tile", [st("blinded", { dur: 2 })], { cost: 25, cooldown: 3, aoe: { shape: "burst", size: 1 } });
 mk("r_lethal", "Lethal Dose", "Finisher: poison stacks ×3 and combo damage.", 3, [1, 1], "enemy", [wd(0.7, 0.8, { combo: 0.3 }), st("poisoned", { dur: 4, stacks: 2, power: 4, scale: ["dex", 0.25] })], { cost: 35, comboSpend: true });
-mk("r_caltrops", "Caltrops", "Scatter spikes: damage and 60% chance to root in a 1-tile radius.", 2, [1, 3], "tile", [sd(4, "dex", 0.6, "pierce", { miss: false }), st("rooted", { chance: 0.6, dur: 2 })], { cost: 20, aoe: { shape: "burst", size: 1 } });
+mk("r_caltrops", "Caltrops", "Scatter spikes: damage and 50% chance to root in a 1-tile radius.", 2, [1, 3], "tile", [sd(4, "dex", 0.6, "pierce", { miss: false }), st("rooted", { chance: 0.5, dur: 2 })], { cost: 20, cooldown: 3, aoe: { shape: "burst", size: 1 } });
 
 // ---------- Ranger ----------
 const bows: Ability["weapon"] = ["bow", "crossbow"];
@@ -56,7 +56,7 @@ mk("g_steady", "Steady Aim", "Gain +20 accuracy and +15% crit.", 1, [0, 0], "sel
 mk("g_mark", "Hunter's Mark", "Mark an enemy: it takes +20% damage and is easier to hit.", 1, [2, 8], "enemy", [st("marked", { dur: 3 })]);
 mk("g_snare", "Snaring Shot", "Shot that roots the target.", 2, [2, -1], "enemy", [wd(0.7, 0.7), st("rooted", { dur: 2 })], { cost: 15, weapon: bows });
 mk("g_explosive", "Explosive Shot", "Fire damage in a 1-tile radius with a chance to ignite.", 3, [2, 6], "enemy", [sd(6, "dex", 1.0, "fire", { miss: true }), st("burning", { chance: 0.4, dur: 3, power: 3, scale: ["dex", 0.15] })], { cost: 30, weapon: bows, aoe: { shape: "burst", size: 1 } });
-mk("g_net", "Net Trap", "Root and chill enemies in a 1-tile radius.", 2, [2, 5], "tile", [st("rooted", { dur: 2 }), st("chilled", { dur: 2 })], { cost: 20, cooldown: 2, aoe: { shape: "burst", size: 1 } });
+mk("g_net", "Net Trap", "Root and chill enemies in a 1-tile radius.", 2, [2, 5], "tile", [st("rooted", { dur: 2 }), st("chilled", { dur: 2 })], { cost: 20, cooldown: 3, aoe: { shape: "burst", size: 1 } });
 mk("g_overwatch", "Overwatch", "Fire a free shot at the first enemy to move into range.", 2, [0, 0], "self", [], { cost: 15, weapon: bows, self: [st("overwatch", { dur: 2 })] });
 mk("g_quick", "Quick Shot", "Fire two rapid shots.", 2, [2, -1], "enemy", [wd(0.6, 0.6), wd(0.6, 0.6)], { cost: 15, weapon: bows });
 mk("g_disengage", "Disengage", "Hop 1-3 tiles away and gain evasion.", 1, [1, 3], "tile", [], { pre: "blink", cooldown: 2, los: false, self: [st("evasive", { dur: 2 })] });

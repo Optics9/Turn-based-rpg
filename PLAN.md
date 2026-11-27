@@ -136,4 +136,6 @@ Measured with `npm run balance` (modes: `curve`, `quick <n> <level>`, `swap <n> 
 
 **Result (default party, normal enemies):** 55% at level 1, 67% at 5, 69% at 12, 76% at 20, 57% at 30. Easy is about 70-90% and hard about 50-58% from level 5 up (level 1 hard is still about 27%). In a balanced team, builds now fall between about 67% and 86% instead of 26% and 100%.
 
-**Still open:** Venomancer is the strongest build (about 85%), likely because of its blind and root area control. Hard barely differs from normal at level 30. Level 1-3 is tough because heroes have only Attack and Defend. Results use about 100-300 battles per figure, so differences of a few points are noise.
+**Venomancer fix:** ablation runs (`src/sandbox/ablate.ts`, removing one ability at a time) showed that no poison ability was the cause. Caltrops was: an area root with a 60% chance per target and no cooldown, which stops melee enemies reaching the party. Removing it dropped the build from 86% to 74%. Caltrops now has a 3-turn cooldown and a 50% root chance, and the Ranger's Net Trap cooldown went from 2 to 3 turns. Venomancer is now about 72%, level with the other rogue and warrior builds.
+
+**Still open:** ranged builds (Mage, Cleric, Ranger, about 83-88%) still sit roughly 10 points above melee builds (about 71-77%) in a balanced team. Hard barely differs from normal at level 30. Level 1-3 is tough because heroes have only Attack and Defend. Results use about 100-300 battles per figure, so differences of a few points are noise.

@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "sim": "tsx src/sandbox/cli.ts"
+    "sim": "tsx src/sandbox/cli.ts",
+    "balance": "tsx src/sandbox/balance.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

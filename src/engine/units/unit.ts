@@ -54,6 +54,7 @@ export function createHero(spec: HeroSpec): Unit {
   const trinket = TRINKETS[eq.trinketId] ?? TRINKETS.none!;
   const talents = spec.talents.slice(0, spec.level);
   const mods: Mods[] = [trinket.mods];
+  if (TUNING.meleeAp && (spec.classId === "warrior" || spec.classId === "rogue" || spec.classId === "monk")) mods.push({ ap: TUNING.meleeAp });
   const patches: { ability: string; p: AbilityPatch }[] = [];
   const granted: string[] = [];
   for (const id of talents) {

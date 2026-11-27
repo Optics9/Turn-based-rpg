@@ -82,14 +82,16 @@ describe("battle mechanics", () => {
   it("turn order and AP", () => {
     const { b } = duel();
     expect(b.round).toBe(1);
-    expect(b.active!.ap).toBe(6);
+    // Base AP is 6; melee heroes get +1 (TUNING.meleeAp).
+    expect(b.active!.ap).toBe(b.active!.team === "hero" ? 7 : 6);
   });
   it("attack spends AP and can damage", () => {
     const { b, hero, gob } = duel();
     while (b.active !== hero) b.endTurn();
     const hp = gob.hp;
+    const ap0 = hero.ap;
     for (let i = 0; i < 3; i++) b.use(hero, "attack", gob.pos);
-    expect(hero.ap).toBe(0);
+    expect(hero.ap).toBe(ap0 - 6);
     expect(gob.hp).toBeLessThan(hp);
   });
   it("same seed gives the same battle", () => {
@@ -104,10 +106,11 @@ describe("battle mechanics", () => {
   it("movement costs AP and can be undone", () => {
     const { b, hero } = duel();
     while (b.active !== hero) b.endTurn();
+    const ap0 = hero.ap;
     expect(b.move(hero, { x: 1, y: 4 }).ok).toBe(true);
-    expect(hero.ap).toBe(3);
+    expect(hero.ap).toBe(ap0 - 3);
     expect(b.undoMove()).toBe(true);
-    expect(hero.ap).toBe(6);
+    expect(hero.ap).toBe(ap0);
     expect(hero.pos).toEqual({ x: 1, y: 1 });
   });
   it("cannot target out of range or without enough resources", () => {

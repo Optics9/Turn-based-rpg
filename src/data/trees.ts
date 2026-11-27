@@ -73,7 +73,7 @@ const SPECS: Record<ClassId, Spec> = {
     branches: [
       { name: "Pyromancer", abilities: ["m_fireball", "m_ignite", "m_flamewave", "m_meteor"],
         passives: [["Fire Affinity", { stats: { int: 3 } }], ["Ember Heart", { resist: { fire: 20 } }], ["Combustion", { dealtMagicPct: 0.06 }], ["Inferno", { crit: 4, dealtMagicPct: 0.04 }]],
-        patches: [["Wide Blast", "m_fireball", { aoeSize: 1 }], ["Searing", "m_ignite", { powerPct: 0.3 }], ["Falling Star", "m_meteor", { cooldown: -1 }]],
+        patches: [["Hotter Flames", "m_fireball", { powerPct: 0.15 }], ["Searing", "m_ignite", { powerPct: 0.3 }], ["Falling Star", "m_meteor", { cooldown: -1 }]],
         keystone: ["Living Flame", { dealtMagicPct: 0.25, hpPct: -0.15 }] },
       { name: "Cryomancer", abilities: ["m_frostbolt", "m_nova", "m_lance", "m_blizzard"],
         passives: [["Cold Mind", { stats: { int: 3 } }], ["Rime Ward", { resist: { ice: 20 }, armor: 2 }], ["Brittle Frost", { dealtMagicPct: 0.06 }], ["Permafrost", { stats: { int: 2, spi: 2 } }]],

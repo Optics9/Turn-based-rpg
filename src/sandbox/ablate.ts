@@ -1,9 +1,11 @@
+import { TUNING } from "../data/tuning";
 import { TREES } from "../data/trees";
 import { canRefund, presetBuild } from "../engine/talents/talents";
 import type { ClassId, Difficulty } from "../engine/types";
 import { ENCOUNTERS, PartyMember } from "./scenarios";
 import { simulate } from "./sim";
 
+Object.assign(TUNING, JSON.parse(process.env.TUNE ?? "{}"));
 // usage: ablate <class> <branch> <abilityId|none> <n> <level> <difficulty>
 const [cls, br, drop, n, lv, diff] = process.argv.slice(2);
 const c = cls as ClassId;

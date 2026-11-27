@@ -53,6 +53,7 @@ export function calcDamage(w: World, src: Unit, tgt: Unit, ab: Ability, eff: Dam
   if (ab.comboSpend) base *= 1 + (eff.combo ?? 0.3) * src.combo;
   base *= (1 + sa.dealtPct + (phys ? sa.dealtPhys : sa.dealtMagic)) * (phys ? TUNING.physPower : TUNING.spellPower);
   if (phys && d > 1) base *= 1 + 0.05 * clamp(dh, -2, 3);
+  if (phys && d <= 1 && src.team === "hero") base *= TUNING.meleePower;
 
   if (phys) {
     const armor = armorOf(tgt, ta) * (1 - (eff.pen ?? 0));

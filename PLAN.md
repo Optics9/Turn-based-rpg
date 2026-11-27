@@ -115,7 +115,7 @@ All milestones (M1-M8) are built. `npm run dev` runs the game, `npm test` runs t
 
 Judgement calls I made while implementing (please tell me if you want any changed):
 
-- **Base AP is 6, not 4.** Movement costs 1 AP per tile (more for rough ground or climbing), so 4 AP would leave no room to act after moving. A basic attack costs 2 AP, abilities cost 1-4.
+- **Base AP is 6, not 4** (melee heroes get +1, see section 9). Movement costs 1 AP per tile (more for rough ground or climbing), so 4 AP would leave no room to act after moving. A basic attack costs 2 AP, abilities cost 1-4.
 - **No AP banking.** Unspent AP does not carry over. Reactions are handled by the Overwatch and Counter Stance abilities instead.
 - **Spells auto-hit; physical attacks roll to hit.** Hit chance uses accuracy vs evasion with height, cover and flanking modifiers. Everything can crit and has +-10% damage variance.
 - **Difficulty** changes both the enemy AI (easy: noisy and short-sighted, normal: utility scoring, hard: focus fire, cover, height and danger awareness) and enemy level (easy -1, normal +0, hard +2).
@@ -139,3 +139,9 @@ Measured with `npm run balance` (modes: `curve`, `quick <n> <level>`, `swap <n> 
 **Venomancer fix:** ablation runs (`src/sandbox/ablate.ts`, removing one ability at a time) showed that no poison ability was the cause. Caltrops was: an area root with a 60% chance per target and no cooldown, which stops melee enemies reaching the party. Removing it dropped the build from 86% to 74%. Caltrops now has a 3-turn cooldown and a 50% root chance, and the Ranger's Net Trap cooldown went from 2 to 3 turns. Venomancer is now about 72%, level with the other rogue and warrior builds.
 
 **Still open:** ranged builds (Mage, Cleric, Ranger, about 83-88%) still sit roughly 10 points above melee builds (about 71-77%) in a balanced team. Hard barely differs from normal at level 30. Level 1-3 is tough because heroes have only Attack and Defend. Results use about 100-300 battles per figure, so differences of a few points are noise.
+
+**Ranged vs melee fix.** The gap was structural: melee heroes spend AP walking to targets while ranged heroes and spells attack from where they stand. Two changes in `src/data/tuning.ts` close it: `meleeAp: 1` (Warrior, Rogue and Monk get 7 AP instead of 6) and `meleePower: 1.05` (adjacent physical attacks by heroes deal 5% more; enemies are unaffected). A first attempt applied the melee bonus to enemies too, which just made the whole game harder, so it is now hero-only. After that the Mage was still 10+ points ahead at high level. Ablation showed Fireball was the cause, specifically the "Wide Blast" talent that widened its burst from radius 1 to 2 and hit most of an enemy group per cast. It is now "Hotter Flames" (+15% power).
+
+**Result** (one build per class plus three fixed teammates, normal enemies): melee minus ranged average win rate is -2, -1 and +2 points at levels 6, 12 and 24 (it was 11 points at level 12). Default party on normal: 62% at level 1, 75% at levels 12 and 24. Easy is about 80-87% and hard about 38-58%. Individual builds still vary by roughly +-5 points, which is partly measurement noise (about 100-300 battles per figure).
+
+**Still open:** hard is noticeably tougher at low and mid levels than at 24+, and Rogue/Assassin is the lowest build at level 24 (about 68%).

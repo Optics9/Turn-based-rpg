@@ -1,3 +1,4 @@
+import { TUNING } from "../data/tuning";
 import type { Difficulty } from "../engine/types";
 import { CLASS_IDS } from "../engine/types";
 import { BRANCH_NAMES } from "../data/trees";
@@ -5,6 +6,7 @@ import { ENCOUNTERS, PartyMember, defaultParty } from "./scenarios";
 import { simulate } from "./sim";
 import { presetBuild } from "../engine/talents/talents";
 
+Object.assign(TUNING, JSON.parse(process.env.TUNE ?? "{}")); // e.g. TUNE='{"meleePower":1.15}'
 const arg = process.argv.slice(2);
 const mode = arg[0] ?? "curve";
 const N = Number(arg[1] ?? 40);
@@ -70,4 +72,17 @@ if (mode === "quick") {
   const lv = Number(arg[2] ?? 10);
   const r = (["easy", "normal", "hard"] as Difficulty[]).map((d) => avgWin(defaultParty(lv), "normal", d));
   console.log(`lv${String(lv).padEnd(3)} easy ${pct(r[0]!.win)} normal ${pct(r[1]!.win)} hard ${pct(r[2]!.win)}  rounds(normal) ${r[1]!.rounds.toFixed(1)}  hp(normal) ${pct(r[1]!.hp)}`);
+}
+
+if (mode === "gap") {
+  // One build per class (first branch unless given): melee vs ranged average win rate in a balanced team.
+  const lv = Number(arg[2] ?? 12);
+  const br = Number(arg[3] ?? 0);
+  const fixed = (l: number): PartyMember[] => (["cleric", "ranger", "mage"] as const).map((k) => ({ classId: k, level: l, talents: presetBuild(k, 0, l) }));
+  const res: Record<string, number> = {};
+  for (const c of CLASS_IDS) res[c] = avgWin([{ classId: c, level: lv, talents: presetBuild(c, br, lv) }, ...fixed(lv)], "normal", "normal").win;
+  const mean = (ks: string[]) => ks.reduce((a, k) => a + res[k]!, 0) / ks.length;
+  const m = mean(["warrior", "rogue", "monk"]);
+  const r = mean(["ranger", "mage", "cleric"]);
+  console.log(`${CLASS_IDS.map((c) => `${c} ${pct(res[c]!)}`).join(" | ")}  => melee ${pct(m)} ranged ${pct(r)} gap ${((r - m) * 100).toFixed(0)}pts`);
 }

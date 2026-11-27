@@ -3,7 +3,8 @@ export interface Pos {
   y: number;
 }
 
-export type TerrainType = "floor" | "wall" | "rough";
+/** wall blocks movement and sight; cover is a low obstacle that blocks movement but not sight. */
+export type TerrainType = "floor" | "wall" | "rough" | "cover";
 
 export interface Tile {
   terrain: TerrainType;
@@ -48,14 +49,14 @@ export class Grid {
 
   isWalkable(p: Pos): boolean {
     const t = this.get(p);
-    return !!t && t.terrain !== "wall";
+    return !!t && t.terrain !== "wall" && t.terrain !== "cover";
   }
 
   /** Movement cost to enter a tile from another (1 base, +1 rough, +1 per height climbed). */
   stepCost(from: Pos, to: Pos): number {
     const a = this.get(from);
     const b = this.get(to);
-    if (!a || !b || b.terrain === "wall") return Infinity;
+    if (!a || !b || b.terrain === "wall" || b.terrain === "cover") return Infinity;
     const climb = b.height - a.height;
     if (climb > MAX_STEP_HEIGHT) return Infinity;
     return 1 + (b.terrain === "rough" ? 1 : 0) + Math.max(0, climb);

@@ -15,6 +15,13 @@
 | Resources | AP plus a per-class resource |
 | Talents | One large branching node-graph tree per class |
 | Abilities | Unlocked as talent-tree nodes, so the tree defines the skill bar |
+| Initiative | One unit at a time, ordered by a per-unit initiative roll each round |
+| Talent points | Level-based, 1 point per level; the sandbox lets you set hero level (1-30) with free respec |
+| Equipment | Included in the sandbox (weapons and armor) |
+| Art style | Realistic 2D, isometric tiles and character sprites |
+| Persistence | None for now (no saving) |
+| Enemy AI | Player-selectable difficulty |
+| Repo layout | Single package; engine and UI separated by folder |
 
 ## 2. Architecture
 
@@ -37,14 +44,13 @@ src/
 tests/
 ```
 
-**Tooling:** Vite + TypeScript (strict), Vitest for tests, a seeded PRNG for deterministic replays. Rendering is HTML Canvas for the grid and DOM for menus and the talent tree.
+**Tooling:** Vite + TypeScript (strict), Vitest for tests, a seeded PRNG for deterministic replays. Rendering is HTML Canvas with an isometric projection (realistic 2D tiles and sprites) for the grid, and DOM for menus and the talent tree. Elevation maps naturally onto isometric depth, and the renderer sits behind an interface so art can be swapped without touching the engine.
 
 ## 3. Core combat systems
 
 ### Turn and AP
-- Each round, every unit gets its AP (base 4, modified by stats and effects). Units act in initiative order, shown on a turn-order bar.
+- At the start of each round every unit rolls initiative (speed stat + dice). Units then act one at a time in that order, shown on a turn-order bar, and each gets its AP (base 4, modified by stats and effects) on its turn.
 - Actions cost AP: move (1 AP per tile, or per terrain cost), attack, ability, item, defend. Unspent AP can be banked, and **Overwatch/Reaction** abilities spend it on the enemy's turn.
-- Open question: whether initiative is per-unit or the whole side goes together (see section 7).
 
 ### Grid
 - Square grid with height levels. Climbing costs extra movement, and fall damage applies above a threshold.
@@ -78,9 +84,13 @@ Each class defines base stats, growth, weapon proficiencies, armor type and reso
 ## 5. Talent trees
 - One branching node graph per class, with a few start points (so builds diverge early) and several converging paths.
 - Node types: **ability unlock**, **ability modifier** (e.g. +radius, adds burn), **passive stat**, **keystone** (build-defining, with a drawback), and **hub** nodes.
-- Prerequisites by adjacency, a point budget, and respec support.
+- Prerequisites by adjacency. Points are level-based (1 per level), and the sandbox sets hero level 1-30 with free respec.
 - The tree data is JSON, and a validator checks for unreachable nodes and cycles.
 - The talent-tree screen lets you pan and zoom, with tooltips and a build-export string.
+
+## 5b. Equipment and enemy AI
+- **Equipment:** weapon and armor slots with damage type, weapon range, armor class (light/medium/heavy), resistances and stat bonuses. Weapons gate some abilities (e.g. bows for Ranger shots).
+- **Enemy AI difficulty (selectable):** Easy picks simple scripted actions, Normal uses utility scoring (damage, kills, safety), and Hard adds focus-fire, cover and height use, and resource-aware play.
 
 ## 6. Milestones
 
@@ -93,14 +103,6 @@ Each class defines base stats, growth, weapon proficiencies, armor type and reso
 7. **M7: Sandbox and balance.** Scenario picker, build editor, headless battle simulator for balance, combat log and replays.
 8. **M8: Polish.** Animations, damage numbers, sound hooks, undo/preview of actions.
 
-## 7. Open decisions (still need your call)
+## 7. Open decisions
 
-I haven't decided any of these on my own:
-
-1. **Initiative:** do units alternate individually by speed, or does each side act together (e.g. player phase, then enemy phase)?
-2. **Talent points:** how are they earned in the sandbox (a free-form point budget, or level-based)?
-3. **Equipment:** include weapons and armor in the sandbox, or add them later?
-4. **Art style:** placeholder shapes, pixel-art sprites, or an asset pack?
-5. **Persistence:** save builds and scenarios (localStorage or file export)?
-6. **Enemy AI difficulty:** simple scripted behaviour or scored decision-making?
-7. **Repo layout:** a single package, or a monorepo with the engine as a separate package?
+None outstanding. Art assets still need to be sourced or created: a realistic isometric tileset and character sprites for the six classes and enemies. Use placeholders until then.
